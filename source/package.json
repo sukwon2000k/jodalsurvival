@@ -1,11 +1,11 @@
 {
   "name": "jodal-survival-office",
-  "version": "0.6.1",
+  "version": "0.9.7",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/offline.mjs",
+    "build": "vite build && node scripts/share-preview.mjs && node scripts/offline.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

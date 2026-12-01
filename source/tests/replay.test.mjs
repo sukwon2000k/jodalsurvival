@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {choose,initial,next,restoreGame} from '../src/engine.js';
+import {choose,next,restoreGame,available} from '../src/engine.js';
+import {initial} from './classic.mjs';
 import {events} from '../src/events.js';
 import {discoverBook,ENDINGS} from '../src/collection.js';
 import {replayRoutes,routeForEnding,unlockedReplayRoutes} from '../src/replay.js';
@@ -12,8 +13,8 @@ function playableEvents(game) {
   ids.push(game.eventId);
   const e=events.find(item=>item.id===game.eventId);
   // 각 사건에서 현금을 아끼는 선택으로 다음 사건까지 플레이합니다.
-  const i=e.choices.findLastIndex(choice=>choice.effect.cash>=0&&!choice.illegal);
-  const updated=choose(game,i===-1?1:i);
+  const i=e.choices.findLastIndex(choice=>choice.effect.cash>=0&&!choice.illegal&&available(game,choice));
+  const updated=choose(game,i===-1?e.choices.findIndex(choice=>!choice.illegal&&available(game,choice)):i);
   assert.notEqual(updated,game);
   game=updated;
  }
@@ -42,7 +43,7 @@ test('해금 사건을 실제 플레이에서 한 번 만나고 해당 선택을
  for(const mode of ['easy','normal','hard']){
   for(const route of replayRoutes){
    const game=initial('해금',123,mode,null,{endings:route.endings,routeId:route.id});
-   const restored=restoreGame(JSON.parse(JSON.stringify(game)));
+   const restored=restoreGame(JSON.parse(JSON.stringify({...game,cash:3200,trust:85})));
    assert.deepEqual(restored.replay,game.replay);
    const ids=playableEvents(restored);
    assert.equal(ids[game.replay.turn-1],route.id);

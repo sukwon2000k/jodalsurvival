@@ -1,3 +1,8 @@
+import {auditScene} from './auditScene.js';
+import {businessEvents} from './businessEvents.js';
+import {moreEvents} from './moreEvents.js';
+import {hardEvents,hardChoices} from './hardEvents.js';
+import {expansionEvents} from './expansion.js';
 import {replayRoutes} from './replay.js';
 /** 사건 데이터: 수치는 게임용 가상 값이며 정책의 실제 심사 기준을 뜻하지 않습니다.
  * effect는 즉시 변화, set은 준비 기록, order는 미래 납품 정산을 뜻합니다. */
@@ -21,8 +26,8 @@ export const events=[
 {id:'venture-revisit',title:'이번에는 민간 고객부터',tag:'판로 준비',speaker:'영업 담당 · 유나',text:'기존 거래처가 추가 물량을 요청했다. 이번 판매에 집중할지, 다음 공공 제안을 위해 제품 자료와 품질 증빙을 보완할지 결정하자.',source:'venture',context:'3턴에 제품 자료와 품질 증빙을 준비하지 않아 이번 소량 구매 문의는 열리지 않았습니다.',choices:[c('기존 거래처에 추가 물량을 판매한다','현금 +90만 · 성장 +4',{cash:90,growth:4}),c('다음 기회를 위해 품질 자료를 보완한다','40만 지출 · 신뢰 +7 · 품질관리 +1',{cash:-40,trust:7,quality:1})]},
 {id:'overtime',title:'주말에도 불이 켜진 사무실',tag:'직원 컨디션',speaker:'생산 담당 · 민수',text:'주문은 반갑지만 야근이 이어진다. 직원들의 표정이 예전 같지 않다.',choices:[c('유급 휴식과 교대근무를 시행한다','75만 지출 · 피로 -28 · 만족 +15',{cash:-75,fatigue:-28,morale:15}),c('단기 인력을 충원한다','90만 지출 · 생산능력 +1 · 피로 -12',{cash:-90,capacity:1,fatigue:-12}),c('이번 주만 추가 생산한다','현금 +130만 · 피로 +25 · 만족 -15',{cash:130,fatigue:25,morale:-15})]},
 {id:'pilot',title:'공공현장에서 써볼 기회',tag:'현장 실증',speaker:'개발 담당 · 서진',text:'혁신제품 시범사용을 준비하는 가상의 현장 과제다. 기술만큼 현장 대응도 중요하다. 실제 지정·선정 절차는 별도로 진행되는 것으로 각색했다.',source:'innovation',when:s=>s.tech>=40&&s.research,choices:[c('개발자를 현장에 투입한다','110만 지출 · 실증 성공 시 큰 성장과 기술 보상',{cash:-110},{chance:{p:.48,stat:'tech',yes:{tech:16,growth:20,trust:12,cash:200},no:{tech:7,trust:-4},win:'현장 검증 성공. 개선 데이터와 실증 경험을 확보했다.',lose:'현장 환경에서 문제가 발견됐다. 수정이 필요하다.',flag:'pilotSuccess'},publicOpportunity:true}),c('소규모 개선 테스트부터 진행한다','50만 지출 · 기술 +10 · 신뢰 +5',{cash:-50,tech:10,trust:5}),c('현재 납품에 집중한다','현금 +100만 · 성장 +4',{cash:100,growth:4})]},
-{id:'fair',title:'경쟁사의 은밀한 연락',tag:'공정한 경쟁',speaker:'영업 담당 · 유나',text:'경쟁사가 “서로 가격을 맞추자”고 연락했다. 제안을 받아 당장 이익을 얻을 수도, 거절하고 독자적으로 경쟁할 수도 있다. 가격 합의 수락은 불법이며 이후 조사·제재 위험이 남는다.',source:'fair',choices:[c('기록을 보존하고 공식 신고를 준비한다','30만 지출 · 신뢰 +10 · 대응 기록 확보',{cash:-30,trust:10},{set:{fair:true}}),c('제안을 거절하고 독자적으로 경쟁한다','60만 지출 · 기술 +8 · 신뢰 +5',{cash:-60,tech:8,trust:5},{set:{fair:true}}),c('담합 제안을 수락한다 · 불법','현금 +150만 · 성장 +5 / 다음 턴부터 조사 위험 · 적발 시 큰 손실',{cash:150,growth:5},{illegal:true})]},
-{id:'export',title:'바다 건너에서 온 문의',tag:'해외 진출',speaker:'영업 담당 · 유나',text:'해외 공공시설 바이어가 제품 설명을 요청했다. G-PASS 등 해외조달 지원을 알아보며 준비할 수 있다. 지원이 수출 계약을 보장하지는 않는다.',source:'export',when:s=>s.growth>=28&&s.trust>=45,choices:[c('번역·인증 검토·상담에 투자한다','140만 지출 · 해외 계약 성공 시 현금·성장 보상',{cash:-140},{chance:{p:.4,stat:'trust',yes:{cash:380,growth:22,trust:8},no:{tech:5,growth:3},win:'해외 첫 거래를 성사시켰다!',lose:'상담은 이어졌지만 계약에는 시간이 더 필요하다.',flag:'exportSuccess'},set:{exportPrepared:true}}),c('국내 납품 실적부터 쌓는다','현금 +110만 · 성장 +8 · 신뢰 +5',{cash:110,growth:8,trust:5}),c('작은 샘플 거래부터 제안한다','45만 지출 · 성장 +8 · 기술 +4',{cash:-45,growth:8,tech:4},{set:{exportPrepared:true}})]},
+{id:'fair',title:'경쟁사의 은밀한 연락',tag:'공정한 경쟁',speaker:'영업 담당 · 유나',text:'경쟁사가 “서로 가격을 맞추자”고 연락했다. 제안을 받아 당장 이익을 얻을 수도, 거절하고 독자적으로 경쟁할 수도 있다. 가격 합의 수락은 불법이며 이후 조사·제재 위험이 남는다.',source:'fair',choices:[c('기록을 보존하고 공식 신고를 준비한다','30만 지출 · 신뢰 +10 · 대응 기록 확보',{cash:-30,trust:10},{set:{fair:true}}),c('제안을 거절하고 독자적으로 경쟁한다','60만 지출 · 기술 +8 · 신뢰 +5',{cash:-60,tech:8,trust:5},{set:{fair:true}}),c('담합 제안을 수락한다 · 불법','현금 +150만 · 성장 +5 · 조사 위험과 적발에 따른 손실',{cash:150,growth:5},{illegal:true})]},
+{id:'export',title:'바다 건너에서 온 문의',tag:'해외 진출',speaker:'영업 담당 · 유나',text:'해외 공공시설 바이어가 제품 설명을 요청했다. G-PASS 등 해외조달 지원을 알아보며 준비할 수 있다. 지원이 수출 계약을 보장하지는 않는다.',source:'export',when:s=>s.growth>=(s.perkId==='expo'?23:28)&&s.trust>=45,choices:[c('번역·인증 검토·상담에 투자한다','140만 지출 · 해외 계약 성공 시 현금·성장 보상',{cash:-140},{chance:{p:.4,stat:'trust',yes:{cash:380,growth:22,trust:8},no:{tech:5,growth:3},win:'해외 첫 거래를 성사시켰다!',lose:'상담은 이어졌지만 계약에는 시간이 더 필요하다.',flag:'exportSuccess'},set:{exportPrepared:true}}),c('국내 납품 실적부터 쌓는다','현금 +110만 · 성장 +8 · 신뢰 +5',{cash:110,growth:8,trust:5}),c('작은 샘플 거래부터 제안한다','45만 지출 · 성장 +8 · 기술 +4',{cash:-45,growth:8,tech:4},{set:{exportPrepared:true}})]},
 {id:'bigorder',title:'이번 주문, 너무 큰 걸까?',tag:'승부의 순간',speaker:'영업 담당 · 유나',text:'공공시설 여러 곳에 센서를 공급할 기회가 생겼다. 생산비가 먼저 나가고, 납품을 마쳐야 대금을 받는다.',choices:[c('대규모 물량으로 도전한다','생산비 200만 · 2턴 뒤 대금 570만 · 높은 납기 위험',{cash:-200},{order:{amount:570,size:3,delay:2}}),c('감당할 수 있는 규모로 제안한다','생산비 90만 · 2턴 뒤 대금 250만',{cash:-90},{order:{amount:250,size:1,delay:2}}),c('지금은 단기 민간 판매를 한다','즉시 현금 +100만 · 성장 +3',{cash:100,growth:3})]},
 {id:'bonus',title:'성과를 어떻게 나눌까',tag:'회사 문화',speaker:'생산 담당 · 민수',text:'힘든 시기를 함께 버텼다. 직원들은 회사의 다음 계획을 궁금해한다.',choices:[c('성과급과 휴식을 제공한다','90만 지출 · 만족 +25 · 피로 -15',{cash:-90,morale:25,fatigue:-15}),c('교육과 업무 매뉴얼을 만든다','65만 지출 · 숙련 +15 · 지식 보존',{cash:-65,training:15},{set:{manual:true}}),c('추가 판매에 모두 집중한다','현금 +120만 · 피로 +15 · 만족 -8',{cash:120,fatigue:15,morale:-8})]},
 {id:'feedback',title:'사용자가 보내온 긴 메일',tag:'현장의 목소리',speaker:'개발 담당 · 서진',text:'“기능은 좋은데 설치가 어렵습니다.” 작은 불편을 고치면 좋은 제품이 될 수 있다. 지금 수정할 여유가 있을까?',choices:[c('설치 방법과 제품을 개선한다','65만 지출 · 기술 +10 · 신뢰 +9',{cash:-65,tech:10,trust:9}),c('원격 안내 담당자를 둔다','35만 지출 · 신뢰 +5 · 피로 +5',{cash:-35,trust:5,fatigue:5}),c('개선 계획을 알리고 다음 생산에 반영한다','현금 +35만 · 기술 +4 · 신뢰 +1',{cash:35,tech:4,trust:1})]},
@@ -36,5 +41,14 @@ export const events=[
 {id:'repair',title:'반품된 제품 한 상자',tag:'사후 대응',speaker:'고객지원 메모',text:'일부 제품에 문제가 있다는 연락이 왔다. 원인을 확인하고 대응 범위를 정해야 한다.',choices:[c('제품 회수·검사·수리를 지원한다','100만 지출 · 신뢰 +12 · 품질 +1',{cash:-100,trust:12,quality:1}),c('현장 점검 후 해당 제품을 교체한다','55만 지출 · 신뢰 +5 · 기술 +5',{cash:-55,trust:5,tech:5}),c('검사 결과와 순차 대응 일정을 안내한다','25만 지출 · 신뢰 -3 · 피로 +10',{cash:-25,trust:-3,fatigue:10})]},
 {id:'community',title:'복지관에서 전해온 감사',tag:'우리 제품의 쓰임',speaker:'현장 담당자',text:'“센서 덕분에 환경을 확인하기 편해졌어요.” 직원들이 처음으로 제품이 쓰이는 현장을 보게 됐다.',choices:[c('팀과 함께 현장을 방문한다','30만 지출 · 만족 +15 · 기술 +6',{cash:-30,morale:15,tech:6}),c('사용 경험을 제품 자료에 담는다','20만 지출 · 신뢰 +7 · 성장 +5',{cash:-20,trust:7,growth:5}),c('응원에 힘입어 생산에 집중한다','현금 +100만 · 만족 +5',{cash:100,morale:5})]},
 {id:'last',title:'다음 계절의 회사',tag:'마지막 경영 판단',speaker:'대표의 메모',text:'작은 회사로 시작해 여기까지 왔다. 마지막으로 남은 자원을 어디에 쓸까? 오늘의 선택으로 이번 사업연도를 마무리한다.',choices:[c('제품과 사람에 재투자한다','100만 지출 · 기술 +12 · 만족 +15',{cash:-100,tech:12,morale:15}),c('거래처의 신뢰를 다진다','50만 지출 · 신뢰 +12 · 성장 +6',{cash:-50,trust:12,growth:6}),c('현금을 확보하고 다음 해를 준비한다','현금 +130만 · 성장 +3',{cash:130,growth:3})]},
+ ...expansionEvents,
+ ...businessEvents,
+ auditScene,
+ ...moreEvents,
+ ...hardEvents,
  ...replayRoutes.map(route=>({...route, tag:'엔딩 해금 사건', speaker:'대표의 메모', replayOnly:true}))
-];
+].map(event=>{
+ if(event.id==='last')return {...event,choices:[...event.choices,c('출국을 택하고 회사를 떠난다','운영 중단 · 진행 중인 조사 결과는 이번 결산에 반영',{}, {escape:true})]};
+ const extra=hardChoices[event.id];
+ return extra?{...event,choices:[...event.choices,extra]}:event;
+});

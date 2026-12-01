@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initial,choose} from '../src/engine.js';
+import {choose} from '../src/engine.js';
+import {initial} from './classic.mjs';
 import {blankBook,discoverBook,normalizeBook,eventNote,ENDINGS,POLICY_DETAILS} from '../src/collection.js';
 import {events,sources} from '../src/events.js';
 test('선택 화면은 사건을 열고 실제 선택만 경험 도장을 남김',()=>{const s=initial('수집',42),b=discoverBook(blankBook(),s);assert.deepEqual(b.events,['first']);assert.deepEqual(b.choices,[]);const a=discoverBook(b,choose(s,0));assert.deepEqual(a.choices,['first:0']);assert.deepEqual(b.choices,[]);assert.deepEqual(discoverBook(a,choose(s,0)),a);});
 test('새 회사·구버전 이력·엔딩 이관과 목표 미달 구분',()=>{let b=discoverBook(blankBook(),{...initial('기존',42),history:[{title:'배울 시간도, 만들 시간도',choice:'전 직원 교육에 투자한다'}]},['global']);assert.ok(b.choices.includes('team:0'));assert.ok(b.endings.includes('global'));b=discoverBook(b,{...initial('미달',42),stage:'ending',ending:{id:'steady',cleared:false}});assert.ok(b.endings.includes('goals'));assert.ok(!b.endings.includes('steady'));assert.deepEqual(discoverBook(b,initial('새 회사',2)).endings,b.endings);});
 test('손상된 수집 항목을 제외하고 중복 없이 복원',()=>{const b=normalizeBook({events:['first','first','bogus'],choices:['fair:2','fair:2','fair:9'],endings:['shadow','invalid']});assert.deepEqual(b.events,['first']);assert.deepEqual(b.choices,['fair:2']);assert.deepEqual(b.endings,['shadow']);});
-test('정책·엔딩 설명의 누락 검증과 출처 없는 경영 사건 구분',()=>{for(const [id,p] of Object.entries(sources)){assert.ok(POLICY_DETAILS[id].facts.length);assert.ok(POLICY_DETAILS[id].game.length);assert.match(p.url,/^https:/);}assert.equal(new Set(ENDINGS.map(e=>e.id)).size,8);for(const e of events){assert.ok(eventNote(e).text);if(!e.source)assert.equal(eventNote(e).type,'경영 메모');}for(const e of ENDINGS)assert.ok(e.text&&(!e.source||sources[e.source]));});
+test('정책·엔딩 설명의 누락 검증과 출처 없는 경영 사건 구분',()=>{for(const [id,p] of Object.entries(sources)){assert.ok(POLICY_DETAILS[id].facts.length);assert.ok(POLICY_DETAILS[id].game.length);assert.match(p.url,/^https:/);}assert.equal(new Set(ENDINGS.map(e=>e.id)).size,12);for(const e of events){assert.ok(eventNote(e).text);if(!e.source)assert.equal(eventNote(e).type,'경영 메모');}for(const e of ENDINGS)assert.ok(e.text&&(!e.source||sources[e.source]));});

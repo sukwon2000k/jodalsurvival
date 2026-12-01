@@ -7,14 +7,14 @@ export const replayRoutes = [
    {label:'민간 일괄 주문을 맡는다',detail:'생산비 110만 · 성사 시 현금 +260만, 성장 +9',effect:{cash:-110},chance:{p:.55,stat:'trust',yes:{cash:260,growth:9},no:{cash:45,fatigue:8},win:'일괄 주문에 맞춰 출고를 마쳤다.',lose:'주문 규모가 줄어 일부 비용만 회수했다.'}},
    {label:'재고를 소량씩 나눠 판매한다',detail:'현금 +85만 · 성장 +4',effect:{cash:85,growth:4}}
   ]},
- {id:'replay-trust', endings:['trust','sanction','shadow'], title:'다시 얻는 신뢰', turn:4,
+ {id:'replay-trust', endings:['trust','sanction','shadow','arrest','escape'], title:'다시 얻는 신뢰', turn:4,
   summary:'검사 과정 공개와 기존 고객 대응 사이에서 자원을 배분합니다.',
   text:'민간 거래처가 센서의 검사 기준과 기록을 보여달라고 한다. 검사 과정을 더 투명하게 공개할지, 기존 고객의 문의부터 처리할지 정해야 한다.',
   choices:[
    {label:'외부 검사를 받고 결과를 공유한다',detail:'90만 지출 · 신뢰 +12 · 품질관리 +1',effect:{cash:-90,trust:12,quality:1}},
    {label:'기존 고객의 문의부터 해결한다',detail:'현금 +50만 · 신뢰 +3 · 피로 +8',effect:{cash:50,trust:3,fatigue:8}}
   ]},
- {id:'replay-scale', endings:['steady'], title:'두 번째 납품처', turn:5,
+ {id:'replay-scale', endings:['steady','hard-delivery','black-firm'], title:'두 번째 납품처', turn:5,
   summary:'소량으로 검증한 생산 계획을 두 현장에 적용해 봅니다.',
   text:'공공시설 두 곳에서 같은 주에 설치가 가능한지 문의했다. 일정을 맞추면 성장의 기회지만, 겹치는 납품을 감당할 생산 여력이 필요하다.',
   choices:[

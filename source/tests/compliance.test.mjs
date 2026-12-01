@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initial,choose,next,available,procurementBlocked,resolveCompliance,restoreGame,ending} from '../src/engine.js';
+import {choose,next,available,procurementBlocked,resolveCompliance,restoreGame,ending} from '../src/engine.js';
+import {initial} from './classic.mjs';
 import {events} from '../src/events.js';
 import {reportPages} from '../src/reports.js';
 const fair=(seed=42,mode='normal')=>({...initial('담합 검증',seed,mode),cash:2000,trust:90,growth:60,turn:8,eventId:'fair'});
