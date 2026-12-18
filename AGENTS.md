@@ -11,3 +11,7 @@
 디렉터리 `source`에서 `npm ci` 후 `npm run dev`를 실행합니다. 배포용 게임과 개발 소스의 진입점은 다릅니다.
 
 `source`에서 `npm test`와 `npm run build`를 실행한다.
+
+## 사용 안내 관리
+
+README.md의 사용 순서, AI 활용 및 첫 계약 전후 비교 항목을 실제 동작과 맞춘다. 원본 화면은 공개 developer-portfolio 저장소의 screens 경로를 사용한다.

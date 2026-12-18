@@ -26,6 +26,16 @@
 
 직접 플레이하며 난이도와 이벤트를 조정했습니다. 목표치와 보유량을 같이 두고, 수치가 바뀌면 그 자리에서 변화량이 보이게 했습니다.
 
+## 첫 계약 전후 비교
+
+첫 주문에서 예상 비용과 보유 자금을 비교하고 소량 납품을 골라 보세요. 선택한 물량이 진행 중인 계약에 들어가는지 확인한 뒤 보고서를 엽니다. 같은 날짜의 보고서를 다시 읽어도 운영비가 두 번 차감되지 않아야 합니다.
+
+<p><img src="https://raw.githubusercontent.com/sukwon2000k/developer-portfolio/main/screens/beforebid.webp" width="416" alt="결정 전 자금과 예상 비용"> <img src="https://raw.githubusercontent.com/sukwon2000k/developer-portfolio/main/screens/afterbid.webp" width="416" alt="선택 뒤 진행 중인 납품 목록"></p>
+
+## AI 활용 · 한 턴의 계산과 화면 검수
+
+저는 사건과 난이도를 정했고 AI가 코드와 이미지 초안을 만들었습니다. 소량 납품을 직접 골라 보고, 보고서를 다시 열어도 같은 날 운영비를 또 빼지 않도록 요청했습니다.
+
 ## 사용 기술
 
 | 구분 | 도구와 기술 | 어디에 썼는지 |
