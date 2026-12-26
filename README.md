@@ -2,11 +2,14 @@
 
 **직접 주문을 받으면서 배우는 공공조달**
 
+[전체 프로젝트](https://github.com/sukwon2000k/developer-portfolio)　·　[게임 플레이](https://jodalsurvival.netlify.app/)　·　[턴 처리 코드](https://github.com/sukwon2000k/jodalsurvival/blob/main/source/src/engine.js)　·　[PDF 35쪽](https://sukwon-dev.broaddeer.chatgpt.site/assets/sukwon-portfolio.pdf#page=35)
+
+| 개인 · 조달청 공모전 출품 | React · JavaScript |
+| --- | --- |
+| **담당** | 공공조달 게임 규칙 기획과 난이도 조정·플레이 검수 · 코드는 AI가 작성 |
+| **플레이 검수** | 같은 턴의 보고서를 다시 열어도 운영비가 중복 차감되지 않게 했습니다. |
+
 공공조달이 낯선 사람도 작은 회사의 사장이 돼서 주문을 받고 직접 납품해 보면 무슨 일인지 감이 올 것 같았습니다.
-
-개인 출품 · 조달청 AI 게임·콘텐츠 공모전 · 기획, 테스트, 디자인 검수 · 코드 작성 AI
-
-[전체 프로젝트](https://github.com/sukwon2000k/developer-portfolio)　·　[게임 플레이](https://jodalsurvival.netlify.app/)
 
 <img src="https://raw.githubusercontent.com/sukwon2000k/developer-portfolio/main/screens/order.webp" width="825" alt="조달 의뢰와 경영 상황">
 
